@@ -17,6 +17,7 @@ export const projects = [
   {
     id: "curecheck",
     index: "01",
+    visual: "curecheck",
     name: "CureCheck",
     tag: "AI-Powered Health Platform",
     role: "Founder & Full-Stack Developer",
@@ -35,6 +36,7 @@ export const projects = [
   {
     id: "aether",
     index: "02",
+    visual: "aether",
     name: "Aether",
     tag: "Interactive Galaxy Web Experience",
     role: "Creative Developer",
@@ -52,6 +54,7 @@ export const projects = [
   {
     id: "ai-agent",
     index: "03",
+    visual: "agent",
     name: "Automated AI Agent",
     tag: "AI / Automation Workflow",
     role: "AI / Automation Developer",

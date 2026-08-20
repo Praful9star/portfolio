@@ -3,6 +3,7 @@ import gsap from "gsap";
 import RevealText from "./RevealText";
 import MagneticButton from "./MagneticButton";
 import { profile } from "../data/resume";
+import { HERO_REVEAL_DELAY } from "../lib/timing";
 
 export default function Hero() {
   const bgRef = useRef(null);
@@ -53,6 +54,7 @@ export default function Hero() {
           <RevealText
             as="span"
             className="text-[13vw] md:text-[7.2vw]"
+            delay={HERO_REVEAL_DELAY}
             scroll={false}
           >
             Praful
@@ -60,7 +62,7 @@ export default function Hero() {
           <RevealText
             as="span"
             className="text-[13vw] md:text-[7.2vw] text-transparent [-webkit-text-stroke:1.5px_var(--color-bone)]"
-            delay={0.08}
+            delay={HERO_REVEAL_DELAY + 0.08}
             scroll={false}
           >
             Srivastava
@@ -70,37 +72,26 @@ export default function Hero() {
         <div className="mt-8 flex flex-col gap-6 md:mt-10 md:flex-row md:items-end md:justify-between">
           <RevealText
             as="p"
-            delay={0.3}
+            delay={HERO_REVEAL_DELAY + 0.3}
             scroll={false}
             className="max-w-md text-lg text-bone-dim md:text-xl"
           >
             {profile.role}
           </RevealText>
 
-          <div className="flex gap-3">
-            <MagneticButton
-              as="a"
-              href="#work"
-              onClick={(e) => {
-                e.preventDefault();
-                document
-                  .querySelector("#work")
-                  ?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3 text-sm font-medium text-ink transition-transform"
-            >
-              View Work ↗
-            </MagneticButton>
-            <MagneticButton
-              as="a"
-              href="/resume.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-bone/25 px-6 py-3 text-sm font-medium text-bone transition-colors hover:border-bone/60"
-            >
-              Resume
-            </MagneticButton>
-          </div>
+          <MagneticButton
+            as="a"
+            href="#work"
+            onClick={(e) => {
+              e.preventDefault();
+              document
+                .querySelector("#work")
+                ?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="inline-flex w-fit items-center gap-2 rounded-full bg-lime px-6 py-3 text-sm font-medium text-ink transition-transform"
+          >
+            View Work ↗
+          </MagneticButton>
         </div>
       </div>
 

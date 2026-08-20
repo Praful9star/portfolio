@@ -6,6 +6,7 @@ const SOCIALS = [
   { label: "GitHub", href: profile.links.github },
   { label: "LinkedIn", href: profile.links.linkedin },
   { label: "Email", href: `mailto:${profile.email}` },
+  { label: "Résumé (PDF)", href: "/resume.pdf" },
 ];
 
 export default function Contact() {

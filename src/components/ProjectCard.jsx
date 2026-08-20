@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import MagneticButton from "./MagneticButton";
+import ProjectVisual from "./ProjectVisual";
 
 export default function ProjectCard({ project, i, total }) {
   const cardRef = useRef(null);
@@ -34,8 +35,8 @@ export default function ProjectCard({ project, i, total }) {
       className="sticky top-16 flex min-h-[80svh] flex-col justify-center border-t border-bone/10 bg-ink px-6 py-14 md:top-20 md:px-12 md:py-20"
       style={{ zIndex: i + 1 }}
     >
-      <div className="grid gap-8 md:grid-cols-12 md:gap-12">
-        <div className="flex items-start justify-between md:col-span-4 md:flex-col md:justify-start md:gap-8">
+      <div className="grid gap-8 md:grid-cols-12 md:gap-10">
+        <div className="flex items-start justify-between md:order-1 md:col-span-3 md:flex-col md:justify-start md:gap-8">
           <span className="font-display text-6xl font-semibold text-transparent [-webkit-text-stroke:1px_var(--color-bone-dim)] md:text-8xl">
             {project.index}
           </span>
@@ -48,11 +49,15 @@ export default function ProjectCard({ project, i, total }) {
           </div>
         </div>
 
-        <div className="md:col-span-8">
-          <h3 className="font-display text-[9vw] font-semibold leading-[0.95] text-bone md:text-[3.6rem]">
+        <div className="md:order-3 md:col-span-4">
+          <ProjectVisual variant={project.visual} index={project.index} />
+        </div>
+
+        <div className="md:order-2 md:col-span-5">
+          <h3 className="font-display text-[9vw] font-semibold leading-[0.95] text-bone md:text-[3.2rem]">
             {project.name}
           </h3>
-          <p className="mt-6 max-w-xl text-base text-bone-dim md:text-lg">
+          <p className="mt-6 text-base text-bone-dim md:text-lg">
             {project.description}
           </p>
 

@@ -1,4 +1,5 @@
 import useLenis from "./hooks/useLenis";
+import Preloader from "./components/Preloader";
 import Nav from "./components/Nav";
 import ScrollProgress from "./components/ScrollProgress";
 import CursorFollower from "./components/CursorFollower";
@@ -14,6 +15,7 @@ function App() {
 
   return (
     <>
+      <Preloader />
       <ScrollProgress />
       <CursorFollower />
       <Nav />

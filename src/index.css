@@ -13,6 +13,8 @@
   --color-lime-dim: #a8c92f;
 
   --animate-marquee: marquee 26s linear infinite;
+  --animate-spin-slow: spin-slow 18s linear infinite;
+  --animate-spin-slower: spin-slow 40s linear infinite;
 }
 
 @keyframes marquee {
@@ -22,6 +24,32 @@
   to {
     transform: translateX(-50%);
   }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes node-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.75;
+  }
+}
+
+.agent-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-pulse 2.6s ease-in-out infinite;
 }
 
 * {
